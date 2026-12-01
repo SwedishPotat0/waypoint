@@ -75,6 +75,7 @@ int list(std::string path, std::string name, char** argv, int argc) {
 	std::vector<std::vector<std::string>> waypoint;
 	if (name == "all" || name == "linked") {	
 		if (argc == 4) { if (std::string(argv[3]) == "false") { hasColor = false; } }
+		if (argc == 5) { if (std::string(argv[4]) == "false") { hasColor = false; } }
 		std::cout << std::left << std::setw(20) << "Name" << std::setw(50) << "Path" << std::setw(20) << "Tag" << '\n';
 		std::cout << std::left << std::string(90, '-') << '\n';
 		while (getline(read, line)) {
