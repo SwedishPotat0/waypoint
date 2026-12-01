@@ -9,9 +9,10 @@
 #include "fileParsing.h"
 #include "message.h"
 
-std::string writeTags (std::vector<std::string> tags) {
+std::string writeTags (std::vector<std::string> tags, bool hasColor) {
 	std::string output;
-	for (const auto& t : tags) { output += getColor(t) + t + getColor("RESET"); output += " ";}
+	if (hasColor) { for (const auto& t : tags) { output += getColor(t) + t + getColor("RESET"); output += " ";} }
+	else { for (const auto& t : tags) { output += t; output += " "; } }
 	return output;
 }
 
@@ -70,38 +71,43 @@ int list(std::string path, std::string name, char** argv, int argc) {
 	if (name == "linked") { path = std::string(getenv("HOME")) + "/.waypoint/link.txt"; }
 	std::ifstream read(path);
 	std::string line;
+	bool hasColor = true;
 	std::vector<std::vector<std::string>> waypoint;
 	if (name == "all" || name == "linked") {	
+		if (argc == 4) { if (std::string(argv[3]) == "false") { hasColor = false; } }
 		std::cout << std::left << std::setw(20) << "Name" << std::setw(50) << "Path" << std::setw(20) << "Tag" << '\n';
 		std::cout << std::left << std::string(90, '-') << '\n';
 		while (getline(read, line)) {
 			waypoint = splitWaypoint(line);
-			std::cout << std::left << std::setw(20) << waypoint[0][0] << std::setw(50) << waypoint[1][0] << std::setw(20) << writeTags(waypoint[2]) << '\n';
+			std::cout << std::left << std::setw(20) << waypoint[0][0] << std::setw(50) << waypoint[1][0] << std::setw(20) << writeTags(waypoint[2], hasColor) << '\n';
 		}
 	} else if (name == "name") {
-		if (argc != 4) {throwError("Parameter NAME needs 3 arguments"); return 1;}
+		if (argc < 4) {throwError("Parameter NAME needs 3 arguments"); return 1;}
+		if (argc == 5) { if (std::string(argv[4]) == "false") { hasColor = false; } }
 		std::string search = argv[3];
 		std::cout << std::left << std::setw(20) << "Name" << std::setw(50) << "Path" << std::setw(20) << "Tag" << '\n';
 		std::cout << std::left << std::string(90, '-') << '\n';
 		while (getline(read, line)) {
 			waypoint = splitWaypoint(line);
 			if (search == waypoint[0][0]) {
-				std::cout << std::left << std::setw(20) << waypoint[0][0] << std::setw(50) << waypoint[1][0] << std::setw(20) << writeTags(waypoint[2]) << '\n';
+				std::cout << std::left << std::setw(20) << waypoint[0][0] << std::setw(50) << waypoint[1][0] << std::setw(20) << writeTags(waypoint[2], hasColor) << '\n';
 			}
 		}
 	} else if (name == "tag") {
-		if (argc != 4) {throwError("Parameter TAG needs 3 arguments"); return 1;}
+		if (argc < 4) {throwError("Parameter TAG needs 3 arguments"); return 1;}
+		if (argc == 5) { if (std::string(argv[4]) == "false") { hasColor = false; } }
 		std::string search = argv[3];
 		std::cout << std::left << std::setw(20) << "Name" << std::setw(50) << "Path" << std::setw(20) << "Tag" << '\n';
 		std::cout << std::left << std::string(90, '-') << '\n';
 		while (getline(read, line)) {
 			waypoint = splitWaypoint(line);
 			if (matchTags(search, waypoint[2])) {
-				std::cout << std::left << std::setw(20) << waypoint[0][0] << std::setw(50) << waypoint[1][0] << std::setw(20) << writeTags(waypoint[2]) << '\n';
+				std::cout << std::left << std::setw(20) << waypoint[0][0] << std::setw(50) << waypoint[1][0] << std::setw(20) << writeTags(waypoint[2], hasColor) << '\n';
 			}
 		}
 	} else if (name == "group") {
-		if (argc != 4) {throwError("Parameter GROUP needs 3 arguments"); return 1;}
+		if (argc < 4) {throwError("Parameter GROUP needs 3 arguments"); return 1;}
+		if (argc == 5) { if (std::string(argv[4]) == "false") { hasColor = false; } }
 		std::string search = argv[3];
 	} else {throwError("Unkown parameter for list: " + name ); return 1;}
 	return 0;
