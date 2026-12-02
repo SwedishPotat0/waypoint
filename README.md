@@ -186,6 +186,22 @@ Waypoint has a selection of simple commands, these are:
     waypoint jump main
     ```
 
+* Sort - Reogranises waypoints based on parametera
+
+    Example:
+    ```bash
+    waypoint sort tag:header bottom
+    ```
+    Supported filter flags:
+    
+    - tag
+    - name
+
+    Supported sort flags:
+    
+    - top
+    - bottom
+
 </details>
 
 ## Roadmap
