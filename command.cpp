@@ -359,3 +359,9 @@ void rename(std::string path, std::string name, std::string newName) {
 	write.close();
 	throwSuccses("Renamed " + name + "succsesfully to " + newName);
 }
+
+void color(std::string path, std::string tag, std::string color) {
+	std::ofstream write(path, std::ios::app);
+	write << tag << "=" << color << '\n'; 
+	write.close();
+}
