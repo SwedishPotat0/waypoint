@@ -9,6 +9,41 @@
 #include "fileParsing.h"
 #include "message.h"
 
+void removeColor(std::string path, std::string tag) {
+	std::ifstream read(path);
+	std::string line;
+	std::vector<std::string> lines;
+	while(getline(read, line)) {
+		bool tagName = false;
+		std::string Tag = "";
+		for (size_t i = 0; i < line.length(); i++) {
+			if (line[i] == '=') { tagName = true;}
+			if (!tagName) { Tag += line[i]; }
+		}
+		if (tagName = true && tag != Tag) { lines.push_back(line); }
+	}
+	read.close();
+
+	std::ofstream write(path, std::ios::out | std::ios::trunc);
+	for (const auto& l : lines) { write << l << '\n'; }
+	write.close();	
+}
+
+bool checkForColor(std::string path, std::string tag) {
+	std::ifstream read(path);
+	std::string line;
+	while(getline(read, line)) {
+		bool tagName = false;
+		std::string Tag = "";
+		for (size_t i = 0; i < line.length(); i++) {
+			if (line[i] == '=') { tagName = true;}
+			if (!tagName) { Tag += line[i]; }
+			if (tagName = true && tag == Tag) { return true; }
+		}
+	}
+	return false;
+}
+
 std::string writeTags (std::vector<std::string> tags, bool hasColor) {
 	std::string output;
 	if (hasColor) { for (const auto& t : tags) { output += getColor(t) + t + getColor("RESET"); output += " ";} }
@@ -361,6 +396,8 @@ void rename(std::string path, std::string name, std::string newName) {
 }
 
 void color(std::string path, std::string tag, std::string color) {
+	bool hasColor = checkForColor(path, tag);
+	if (hasColor) { removeColor(path, tag); }
 	std::ofstream write(path, std::ios::app);
 	write << tag << "=" << color << '\n'; 
 	write.close();
