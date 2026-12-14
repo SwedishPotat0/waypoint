@@ -331,7 +331,17 @@ void help() {
 		"	waypoint untag [name]",
 		"		remoives all tags",
 		"	waypoint untag [name] [tag]",
-		"		removies the specified tag"
+		"		removies the specified tag",
+		"link - links a directory",
+		"	waypoint link [name] [path]",
+		"rename - renames a waypoint",
+		"	waypoint rename [oldname] [newname]",
+		"getLinked - gives you the path for a linked directory",
+		"	waypoint getLinked [name]",
+		"color - gives a given tag a color",
+		"	waypoint color [tag] [color]",
+		"uncolor - removes the color from a given tag",
+		"	waypoint uncolor [tag]"
 	};
 	
 
