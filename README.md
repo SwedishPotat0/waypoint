@@ -8,6 +8,17 @@ Have you ever forgotten where a file in your project is located? Then Waypoint c
 
 ![](https://github.com/SwedishPotat0/waypoint/blob/main/waypoint.gif)
 
+## Table of content
+
+- [Why use waypoint?](#why-use-waypoint)
+- [How to install](#how-to-install)
+- [How to configure waypoint](#how-to-configure-waypoint)
+- [Local waypoints](#local-waypoints)
+- [Linking local waypoints](#linking-local-waypoints)
+- [Colored tags](#colored-tags)
+- [How to use waypoint](#how-to-use-waypoint)
+- [Roadmap](#roadmap)
+
 ## Why use waypoint?
 So why use waypoint if you already use tools like fzf?
 fzf is designed to fuzzy search across your filesystem, quickly helping you find files based on potential matches.
@@ -16,6 +27,8 @@ Waypoint takes another approach, it lets you assign memorable, persistent names 
 ## How to install
 
 **Support on Windows and Mac is currently untested.**
+
+**Their is currently no downloadebale executebale shiped, so you need to compile it yourself, but it is shiped whit a compile.sh file that will compile if ro you**
 
 Requirements: g++
 <details>
@@ -47,13 +60,13 @@ bash install.sh
 
 After installing waypoint try to run `waypoint` in your terminal to allow it to generate necessary files.
 
-After first run you will find all default Waypoint files in `~/.waypoint`, you can modify these manually, but be sure to keep to the file-formatting that Waypoint has automatically made, otherwise it could break things.
+After first run you will find all default Waypoint files in `~/.waypoint`, you can modify these manually (not recommended), but be sure to keep to the file-formatting that Waypoint has automatically made, otherwise it could break things.
 
 ## How to configure waypoint
 
 A config file for waypoint exsists in ~/.waypoint/config.txt
 
-Currently the only option to configure is what editor waypoint should open your files in, by default the editr will be set to vim.    
+Currently the only option to configure is what editor waypoint should open your files in, by default the editor will be set to vim.    
 
 ## Local waypoints
 
