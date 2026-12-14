@@ -19,5 +19,6 @@ void rename(std::string path, std::string name, std::string newName);
 bool checkLink(std::string name);
 void color(std::string path, std::string tag, std::string color);
 void removeColor(std::string path, std::string tag);
+void sort(std::string path, std::string option1, std::string option2);
 
 #endif

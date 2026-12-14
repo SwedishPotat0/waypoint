@@ -412,3 +412,16 @@ void color(std::string path, std::string tag, std::string color) {
 	write << tag << "=" << color << '\n'; 
 	write.close();
 }
+
+void sortName(std::string option) {
+
+}
+
+void sortTag(std::string option) {
+
+}
+
+void sort(std::string path, std::string option1, std::string option2) {
+	if (option1 == "name") { sortName(option2); }
+	else if (option1 == "tag") { sortTag(option2); }
+}

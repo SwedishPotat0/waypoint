@@ -34,6 +34,7 @@ int main(int argc, char* argv[]) {
 	else if (arg == "getLinked") { getLinked(name); }
 	else if (arg == "color") { if (checkLocal()) { color(".waypoint/colors.txt", name, argv[3]); } else { color(std::string(getenv("HOME")) + "/.waypoint/colors.txt", name, argv[3]); } }
 	else if (arg == "uncolor") { if (checkLocal()) { removeColor(".waypoint/colors.txt", name); } else { removeColor(std::string(getenv("HOME")) + "/.waypoint/colors.txt", name); } }
+	else if (arg == "sort") { if (checkLocal()) { sort(".waypoint/waypoint.txt", name, argv[3]); } else { sort(std::string(getenv("HOME")) + "/.waypoint/waypoint.txt", name, argv[3]); } }
 	else {throwError("'" + arg + "' is a unkown command, for seeing avalibale operations run 'help'");}
 	}
 }
