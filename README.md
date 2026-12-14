@@ -79,6 +79,8 @@ The currenty supported colors are:
 
 * blue
 
+It's also possibale to remove colors from tags using the uncolor command.
+
 ## How to use Waypoint
 
 Waypoint has a selection of simple commands, these are:
@@ -175,6 +177,13 @@ Waypoint has a selection of simple commands, these are:
     Example:
     ```bash
     waypoint color header red
+    ```
+
+* Uncolor - removes the color of a tag
+
+    Example:
+    ```bash
+    waypoint uncolor header
     ```
 
 <details>
